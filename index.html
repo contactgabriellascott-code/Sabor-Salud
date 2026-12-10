@@ -1,36 +1,543 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sabor & Salud</title>
-    <!-- Mobile Home Screen App (PWA) Meta Tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Sabor & Salud">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0D9488">
-    <!-- Custom Inline SVG App Icon for Home Screen -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D9488'/%3E%3Ccircle cx='256' cy='256' r='165' fill='%23FFFFFF'/%3E%3Cpath d='M256 112 A144 144 0 0 0 256 400 Z' fill='%2310B981'/%3E%3Cpath d='M256 112 A144 144 0 0 1 400 256 Z' fill='%23F43F5E'/%3E%3Cpath d='M400 256 A144 144 0 0 1 256 400 Z' fill='%23F59E0B'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D9488'/%3E%3Ccircle cx='256' cy='256' r='165' fill='%23FFFFFF'/%3E%3Cpath d='M256 112 A144 144 0 0 0 256 400 Z' fill='%2310B981'/%3E%3Cpath d='M256 112 A144 144 0 0 1 400 256 Z' fill='%23F43F5E'/%3E%3Cpath d='M400 256 A144 144 0 0 1 256 400 Z' fill='%23F59E0B'/%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-<!-- ... existing code ... -->
-                btn.className = btnKey === category
-                    ? "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-900 text-white transition"
-                    : "px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
-            });
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabor &amp; Salud</title>
+<meta name="description" content="A stress-free, island-flavored healthy eating guide for a busy Puerto Rican family.">
+<meta name="theme-color" content="#1F6F78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sabor &amp; Salud">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236FD0C8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231F6F78%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cpath%20d%3D%22M14%2020l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M85%2074l1.5%203.5%203.5%201.5-3.5%201.5-1.5%203.5-1.5-3.5-3.5-1.5%203.5-1.5z%22%20fill%3D%22%23fff%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M38%2022c-3%204%203%206%200%2010M50%2018c-3%204%203%206%200%2010M62%2022c-3%204%203%206%200%2010%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%235A5F66%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2234%22%20width%3D%2212%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23F5C518%22/%3E%3Cpath%20d%3D%22M23%2047h54v14c0%2013-10%2021-27%2021S23%2074%2023%2061z%22%20fill%3D%22%23B9C0C8%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2252%22%20width%3D%2212%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%235A5F66%22/%3E%3Crect%20x%3D%2275%22%20y%3D%2252%22%20width%3D%2212%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%235A5F66%22/%3E%3Cpath%20d%3D%22M30%2052c0%200%200%2010%200%2010%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20opacity%3D%22.35%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2241.45%22%20cy%3D%2261%22%20rx%3D%223.23%22%20ry%3D%224.085%22%20fill%3D%22%232B1D14%22/%3E%3Cellipse%20cx%3D%2258.55%22%20cy%3D%2261%22%20rx%3D%223.23%22%20ry%3D%224.085%22%20fill%3D%22%232B1D14%22/%3E%3Ccircle%20cx%3D%2242.685%22%20cy%3D%2259.48%22%20r%3D%221.2349999999999999%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2259.785%22%20cy%3D%2259.48%22%20r%3D%221.2349999999999999%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%2233.85%22%20cy%3D%2267.65%22%20rx%3D%224.369999999999999%22%20ry%3D%222.8499999999999996%22%20fill%3D%22%23FF7A8A%22%20opacity%3D%22.55%22/%3E%3Cellipse%20cx%3D%2266.15%22%20cy%3D%2267.65%22%20rx%3D%224.369999999999999%22%20ry%3D%222.8499999999999996%22%20fill%3D%22%23FF7A8A%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M45.725%2067.65q4.2749999999999995%204.2749999999999995%208.549999999999999%200%22%20stroke%3D%22%232B1D14%22%20stroke-width%3D%222.1849999999999996%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<link rel="manifest" id="manifestLink" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracotta:#F5C518;
+    --coral:#E8604C;
+    --coral-dark:#C9472F;
+    --teal:#1F6F78;
+    --terracotta-dark:#C99700;
+    --mango:#FFE07A;
+    --palm:#2F7D4F;
+    --palm-light:#E3F1E7;
+    --sea:#1F7A8C;
+    --cream:#FFFDF7;
+    --sand:#F1ECE1;
+    --ink:#2B1D14;
+    --muted:#6E5B4D;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 6px 20px rgba(80,40,10,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito Sans',system-ui,-apple-system,sans-serif;
+    background:var(--cream);color:var(--ink);line-height:1.55;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+  a{color:var(--teal)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 
-        // Save & restore checked grocery items automatically on her phone
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.checkbox-custom').forEach(box => {
-                const saved = localStorage.getItem('sabor_chk_' + box.id);
-                if (saved === 'true') box.checked = true;
-                box.addEventListener('change', () => {
-                    localStorage.setItem('sabor_chk_' + box.id, box.checked);
-                });
-            });
-        });
-    </script>
+  /* Sticky header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,253,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:3px solid var(--terracotta);
+    padding-top:env(safe-area-inset-top);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+  .brand svg{width:32px;height:32px;flex-shrink:0}
+  .brand span{font-family:'Fraunces',serif;font-weight:800;font-size:1.2rem;white-space:nowrap}
+  .bar-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:none;cursor:pointer;font:inherit;font-weight:800;text-decoration:none;
+    border-radius:999px;padding:10px 16px;font-size:.92rem;transition:transform .12s ease, background .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn-flag{background:var(--coral);color:#fff;box-shadow:0 3px 10px rgba(232,96,76,.35)}
+  .btn-flag:hover{background:var(--coral-dark)}
+  .btn-ghost{background:var(--sand);color:var(--ink)}
+  .btn-sm{padding:8px 13px;font-size:.85rem}
+
+  nav.jump{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+  nav.jump::-webkit-scrollbar{display:none}
+  nav.jump a{
+    flex-shrink:0;text-decoration:none;color:var(--muted);font-weight:700;font-size:.85rem;
+    background:#fff;border:1px solid var(--sand);padding:6px 12px;border-radius:999px;
+  }
+
+  nav.jump a.j-coral{background:#FDE3DE;border-color:#F5B8AD;color:#B23A26}
+  nav.jump a.j-teal{background:#DDF0F1;border-color:#A6D3D7;color:#1F6F78}
+  nav.jump a.j-green{background:#E3F1E7;border-color:#B2D8BE;color:#2F7D4F}
+  nav.jump a.j-yellow{background:#FFF3C4;border-color:#F5D77A;color:#6B5200}
+  nav.jump a.j-purple{background:#EEE6F7;border-color:#CDB8E6;color:#6A3F99}
+
+  /* Hero */
+  .hero{
+    margin:18px 0 8px;border-radius:24px;padding:26px 22px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#1F6F78 0%,#22806F 60%,#2F7D4F 100%);
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;bottom:-50px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,197,24,.45),rgba(255,255,255,0) 70%);
+  }
+  .hero .eyebrow{color:#FFE07A;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;opacity:.9}
+  .hero h1{font-size:2.1rem;margin:6px 0 10px}
+  .hero p{font-size:1.02rem;max-width:34ch;opacity:.97}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+  .hero .btn-white{background:var(--terracotta);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:1rem;padding:12px 18px}
+  .hero .btn-outline{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+
+  section{padding:26px 0 6px}
+  section > h2{font-size:1.6rem;margin-bottom:4px}
+  .sub{color:var(--muted);margin-bottom:16px}
+
+  .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:14px}
+  @media(min-width:620px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+  /* Plate */
+  .plate-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .plate{width:150px;height:150px;flex-shrink:0}
+  .plate-legend{flex:1;min-width:200px;display:grid;gap:10px}
+  .legend-item{display:flex;gap:10px;align-items:flex-start}
+  .dot{width:14px;height:14px;border-radius:50%;margin-top:5px;flex-shrink:0}
+  .legend-item b{display:block}
+  .legend-item small{color:var(--muted)}
+
+  .tip-list{list-style:none;display:grid;gap:10px;margin-top:14px}
+  .tip-list li{display:flex;gap:10px;align-items:flex-start}
+  .tip-list li::before{content:"✓";color:var(--palm);font-weight:800}
+
+  /* Meat box */
+  .box-card h3{font-size:1.15rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .box-card p{color:var(--muted);font-size:.95rem}
+  .box-card ul{margin:8px 0 0 18px;font-size:.95rem}
+  .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .pill-chicken{background:#FDEBC8;color:#8A5A00}
+  .pill-beef{background:#FBDDD7;color:var(--coral-dark)}
+  .pill-pork{background:#F7DDE4;color:#8C2E4B}
+  .pill-dessert{background:var(--palm-light);color:var(--palm)}
+
+  .gr-card{margin-top:14px;border-top:5px solid var(--terracotta)}
+  .gr-badge{display:inline-block;background:#FFF3C4;color:#6B5200;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .gr-card h3{font-size:1.2rem;margin-bottom:6px}
+  .gr-card p{color:var(--muted);margin-bottom:10px}
+  .gr-list{list-style:none;display:grid;gap:8px;margin-bottom:16px;font-size:.95rem}
+  .gr-list li{padding-left:24px;position:relative}
+  .gr-list li::before{content:"✓";position:absolute;left:0;color:var(--palm);font-weight:800}
+  .btn-gr{background:var(--teal);color:#fff;width:100%}
+  @media(min-width:620px){.btn-gr{width:auto}}
+
+  /* Spinner */
+  .spinner{text-align:center;background:linear-gradient(160deg,#fff 0%,var(--palm-light) 100%)}
+  .spin-display{
+    margin:14px auto 16px;min-height:118px;border-radius:16px;background:#fff;border:2px dashed rgba(47,125,79,.35);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+  }
+  .spin-emoji{font-size:2.3rem;line-height:1}
+  .spin-name{font-family:'Fraunces',serif;font-weight:800;font-size:1.35rem;margin-top:6px}
+  .spin-meta{color:var(--muted);font-size:.88rem;margin-top:2px}
+  .spin-display.rolling .spin-name{opacity:.6}
+  .spin-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-palm{background:var(--palm);color:#fff}
+  .btn-cook{background:var(--coral);color:#fff}
+  .btn-cook[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .protein-filter{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+
+  /* Recipe hub */
+  .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .chip{
+    border:1.5px solid var(--sand);background:#fff;color:var(--ink);font:inherit;font-weight:700;
+    padding:7px 14px;border-radius:999px;cursor:pointer;font-size:.9rem;
+  }
+  .chip.active{background:var(--terracotta);color:var(--ink);border-color:var(--terracotta)}
+  .recipe{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:transform .15s}
+  .recipe:hover{transform:translateY(-2px)}
+  .recipe .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .recipe h3{font-size:1.08rem}
+  .recipe p{color:var(--muted);font-size:.92rem}
+  .recipe .src{font-size:.8rem;font-weight:800;color:var(--teal);margin-top:auto}
+  .recipe .src::after{content:" ↗"}
+
+  /* Swaps */
+  .swap{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--sand)}
+  .swap:last-child{border-bottom:none}
+  .swap .from{flex:1;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(232,96,76,.55)}
+  .swap .arrow{color:var(--coral);font-weight:800}
+  .swap .to{flex:1.3;font-weight:700}
+
+  /* Red flags modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(43,29,20,.55)}
+  .modal.open{display:flex;animation:fade .2s ease}
+  .sheet{
+    background:var(--cream);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;
+    border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+    animation:up .25s ease;
+  }
+  @media(min-width:680px){.modal{align-items:center}.sheet{border-radius:24px;max-height:85vh}}
+  .grab{width:44px;height:5px;border-radius:9px;background:rgba(43,29,20,.2);margin:4px auto 12px}
+  .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .sheet-head h2{font-size:1.5rem}
+  .close{background:var(--sand);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex-shrink:0}
+  .flag{background:#fff;border-radius:16px;padding:16px;margin-top:12px;border-left:5px solid var(--coral);box-shadow:0 3px 12px rgba(80,40,10,.07)}
+  .flag h3{font-size:1.12rem;display:flex;gap:8px;align-items:center}
+  .flag .aka{font-size:.88rem;color:var(--muted);margin:4px 0 8px}
+  .flag .aka b{color:var(--ink)}
+  .flag .where{font-size:.9rem;margin-bottom:8px}
+  .flag .swap-box{background:var(--palm-light);border-radius:12px;padding:10px 12px;font-size:.92rem}
+  .flag .swap-box b{color:var(--palm)}
+  .sazon{background:#fff;border-radius:16px;padding:16px;margin-top:14px;border:2px solid var(--terracotta)}
+  .sazon h3{font-size:1.1rem;margin-bottom:6px}
+  .sazon ul{margin-left:18px;font-size:.93rem}
+  .note{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:34px 0 40px}
+  footer .install{margin-top:10px;font-size:.82rem}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:translateY(40px)}to{transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Sabor and Salud home">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD0C8"/><stop offset="1" stop-color="#1F6F78"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#hbg)"/><path d="M14 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".9"/><path d="M85 74l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff" opacity=".85"/><path d="M38 22c-3 4 3 6 0 10M50 18c-3 4 3 6 0 10M62 22c-3 4 3 6 0 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/><rect x="20" y="40" width="60" height="8" rx="4" fill="#5A5F66"/><rect x="44" y="34" width="12" height="7" rx="3.5" fill="#F5C518"/><path d="M23 47h54v14c0 13-10 21-27 21S23 74 23 61z" fill="#B9C0C8"/><rect x="13" y="52" width="12" height="6" rx="3" fill="#5A5F66"/><rect x="75" y="52" width="12" height="6" rx="3" fill="#5A5F66"/><path d="M30 52c0 0 0 10 0 10" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/><ellipse cx="41.45" cy="61" rx="3.23" ry="4.085" fill="#2B1D14"/><ellipse cx="58.55" cy="61" rx="3.23" ry="4.085" fill="#2B1D14"/><circle cx="42.685" cy="59.48" r="1.2349999999999999" fill="#fff"/><circle cx="59.785" cy="59.48" r="1.2349999999999999" fill="#fff"/><ellipse cx="33.85" cy="67.65" rx="4.369999999999999" ry="2.8499999999999996" fill="#FF7A8A" opacity=".55"/><ellipse cx="66.15" cy="67.65" rx="4.369999999999999" ry="2.8499999999999996" fill="#FF7A8A" opacity=".55"/><path d="M45.725 67.65q4.2749999999999995 4.2749999999999995 8.549999999999999 0" stroke="#2B1D14" stroke-width="2.1849999999999996" fill="none" stroke-linecap="round"/></svg>
+        <span>Sabor &amp; Salud</span>
+      </a>
+      <div class="bar-actions">
+        <button class="btn btn-flag btn-sm" data-open-flags>🚩 Red Flags</button>
+      </div>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#recipes" class="j-teal">📖 Recipes</a>
+      <a href="#swaps" class="j-purple">🔄 Island Swaps</a>
+      <a href="#box" class="j-green">🥩 Meat Box</a>
+      <a href="#spinner" class="j-coral">🎲 Dinner Spinner</a>
+      <a href="#plate" class="j-yellow">🍽️ The Plate</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div class="eyebrow">Comida criolla, made lighter</div>
+    <h1>Sabor &amp; Salud</h1>
+    <p>Healthy eating for a busy mamá cooking for her husband and the kids. No calorie counting, no sad salads. Just the sofrito, adobo and sazón you already love, plus a few smart swaps.</p>
+    <div class="cta">
+      <button class="btn btn-white" data-open-flags>🚩 Label Red Flags</button>
+      <a class="btn btn-outline" href="#spinner">🎲 What's for dinner?</a>
+    </div>
+  </div>
+
+  <!-- PLATE -->
+  <section id="plate">
+    <h2>The Plate, Not the Math</h2>
+    <p class="sub">Skip the counting. Build every dinner plate the same simple way.</p>
+    <div class="card">
+      <div class="plate-wrap">
+        <svg class="plate" viewBox="0 0 120 120" role="img" aria-label="Plate: half vegetables, a quarter protein, a quarter rice or viandas">
+          <circle cx="60" cy="60" r="58" fill="#fff" stroke="#F1ECE1" stroke-width="4"/>
+          <path d="M60 60 L60 8 A52 52 0 0 0 60 112 Z" fill="#2F7D4F"/>
+          <path d="M60 60 L60 8 A52 52 0 0 1 112 60 Z" fill="#E8604C"/>
+          <path d="M60 60 L112 60 A52 52 0 0 1 60 112 Z" fill="#F5C518"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <div class="plate-legend">
+          <div class="legend-item"><span class="dot" style="background:var(--palm)"></span><div><b>½ Veggies</b><small>Ensalada, cabbage slaw, green beans, calabaza, aguacate</small></div></div>
+          <div class="legend-item"><span class="dot" style="background:var(--coral)"></span><div><b>¼ Protein</b><small>Chicken, beef or pork from the meat box, habichuelas, eggs</small></div></div>
+          <div class="legend-item"><span class="dot" style="background:var(--terracotta)"></span><div><b>¼ Rice or Viandas</b><small>Arroz, gandules, yuca, batata, baked tostones</small></div></div>
+        </div>
+      </div>
+      <ul class="tip-list">
+        <li>Rice stays on the menu. Serve it as a quarter of the plate, not the whole plate.</li>
+        <li>Bake or air-fry tostones and maduros instead of deep-frying.</li>
+        <li>Cook with olive oil or avocado oil, and use a little less of it.</li>
+        <li>Make a double batch of sofrito on Sunday. It saves time and adds flavor without extra salt.</li>
+        <li>Water with limón or a splash of parcha juice instead of soda at dinner.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MEAT BOX -->
+  <section id="box">
+    <h2>Make the Most of the Meat Box</h2>
+    <p class="sub">Good Ranchers cuts and the island dishes they're made for.</p>
+    <div class="card gr-card" style="margin:0 0 14px">
+      <div class="gr-badge">⭐ Tip: one box a month</div>
+      <h3>Keep the freezer stocked with Good Ranchers</h3>
+      <p>Get a box every month so dinner protein is always on hand and you skip extra trips to the store.</p>
+      <ul class="gr-list">
+        <li><b>Cleaner meat:</b> 100% American-raised, with no added hormones or antibiotics.</li>
+        <li><b>Easier on the budget:</b> it can cost less than buying the same quality of meat at the grocery store, and subscriber pricing and free shipping help.</li>
+        <li><b>Flexible:</b> skip, swap, or pause a month whenever you need to.</li>
+      </ul>
+      <a class="btn btn-gr" href="https://www.goodranchers.com/" target="_blank" rel="noopener">Visit Good Ranchers →</a>
+    </div>
+      <div class="grid grid-3">
+      <div class="card box-card">
+        <h3>🐔 Chicken <span class="pill pill-chicken">Weeknights</span></h3>
+        <p>Thighs and drumsticks love a guisado. Breasts are best marinated in adobo and limón, then grilled.</p>
+        <ul><li>Pollo guisado</li><li>Arroz con pollo</li><li>Pollo sabroso</li></ul>
+      </div>
+      <div class="card box-card">
+        <h3>🥩 Beef <span class="pill pill-beef">Batch cook</span></h3>
+        <p>Ground beef becomes carne molida for bowls, pastelón or stuffed peppers. Stew cuts go low and slow.</p>
+        <ul><li>Carne molida</li><li>Picadillo</li><li>Carne guisada</li></ul>
+      </div>
+      <div class="card box-card">
+        <h3>🐷 Pork <span class="pill pill-pork">Sundays</span></h3>
+        <p>Pork chops take adobo beautifully. Bake them instead of frying. Save pernil for family days and trim the visible fat.</p>
+        <ul><li>Baked chuletas</li><li>Pernil (special days)</li></ul>
+      </div>
+    </div>
+</section>
+
+  <!-- SPINNER -->
+  <section id="spinner">
+    <h2>Dinner Spinner</h2>
+    <p class="sub">Can't decide? Let the spinner pick. Every result links to the full recipe.</p>
+    <div class="card spinner">
+      <div class="protein-filter" role="group" aria-label="Filter by protein">
+        <button class="chip active" data-protein="all">Any</button>
+        <button class="chip" data-protein="chicken">Chicken</button>
+        <button class="chip" data-protein="beef">Beef</button>
+      </div>
+      <div class="spin-display" id="spinDisplay" aria-live="polite">
+        <div class="spin-emoji" id="spinEmoji">🍽️</div>
+        <div class="spin-name" id="spinName">Tap “Spin”</div>
+        <div class="spin-meta" id="spinMeta">We'll choose tonight's dinner</div>
+      </div>
+      <div class="spin-buttons">
+        <button class="btn btn-palm" id="spinBtn">🎲 Spin</button>
+        <a class="btn btn-cook" id="cookBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Let's Cook! →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="recipes">
+    <h2>Healthy Dinners &amp; Desserts</h2>
+    <p class="sub">Tried-and-true recipes from trusted cooks. Tap any card to open it.</p>
+    <div class="filters" role="group" aria-label="Filter recipes">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="dinner">Dinners</button>
+      <button class="chip" data-filter="dessert">Desserts</button>
+    </div>
+    <div class="grid grid-2" id="recipeGrid"></div>
+  </section>
+
+  <!-- SWAPS -->
+  <section id="swaps">
+    <h2>Island Swaps</h2>
+    <p class="sub">Same comfort and flavor, lighter on the body.</p>
+    <div class="card">
+      <div class="swap"><span class="from">Deep-fried tostones</span><span class="arrow">→</span><span class="to">Baked or air-fried tostones</span></div>
+      <div class="swap"><span class="from">Packet sazón with dyes</span><span class="arrow">→</span><span class="to">Achiote-colored or homemade sazón</span></div>
+      <div class="swap"><span class="from">Vegetable oil</span><span class="arrow">→</span><span class="to">Olive oil or avocado oil</span></div>
+      <div class="swap"><span class="from">Soda with dinner</span><span class="arrow">→</span><span class="to">Agua con limón or seltzer + parcha</span></div>
+      <div class="swap"><span class="from">Two scoops of white rice</span><span class="arrow">→</span><span class="to">One scoop + extra habichuelas</span></div>
+      <div class="swap"><span class="from">Sugary desserts on weeknights</span><span class="arrow">→</span><span class="to">Banana “ice cream” on weeknights, flan for celebrations</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Hecho con cariño · Sabor &amp; Salud
+    <div class="install">Save to your phone: in Safari tap <b>Share → Add to Home Screen</b>. In Chrome tap <b>⋮ → Add to Home screen</b>.</div>
+  </div>
+</footer>
+
+<!-- RED FLAGS SHEET -->
+<div class="modal" id="flagsModal" role="dialog" aria-modal="true" aria-labelledby="flagsTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="flagsTitle">🚩 Label Red Flags</h2>
+        <p class="sub" style="margin:4px 0 0">Flip the package over and scan the ingredients for these four.</p>
+      </div>
+      <button class="close" id="closeFlags" aria-label="Close">✕</button>
+    </div>
+
+    <div class="flag">
+      <h3>🛢️ Seed Oils</h3>
+      <p class="aka">Avoid: <b>soybean, canola, corn, cottonseed, sunflower, safflower, “vegetable oil”</b></p>
+      <p class="where">Often found in: chips, crackers, salad dressings, mayo, frozen meals, bakery bread</p>
+      <div class="swap-box"><b>Swap:</b> Olive oil, avocado oil, or a little butter. Choose mayo and dressings made with avocado or olive oil.</div>
+    </div>
+
+    <div class="flag">
+      <h3>🍬 High Fructose Corn Syrup</h3>
+      <p class="aka">Avoid: <b>high fructose corn syrup, HFCS, glucose-fructose, corn syrup</b></p>
+      <p class="where">Often found in: soda, juice drinks, ketchup, BBQ sauce, sandwich bread, cereal, yogurt</p>
+      <div class="swap-box"><b>Swap:</b> Water with fruit, plain yogurt with honey, ketchup without HFCS. For bread, pick a short ingredient list.</div>
+    </div>
+
+    <div class="flag">
+      <h3>🧪 Mono- &amp; Diglycerides</h3>
+      <p class="aka">Avoid: <b>mono- and diglycerides, monoglycerides, diglycerides, DATEM</b></p>
+      <p class="where">Often found in: packaged bread, tortillas, cakes, ice cream, coffee creamer, peanut butter</p>
+      <div class="swap-box"><b>Swap:</b> Bakery-style bread with simple ingredients, natural peanut butter (peanuts + salt), and real milk or half-and-half in coffee.</div>
+    </div>
+
+    <div class="flag">
+      <h3>🌈 Artificial Food Dyes</h3>
+      <p class="aka">Avoid: <b>Red 40, Yellow 5, Yellow 6, Blue 1, Blue 2, Red 3</b>, or “FD&amp;C” before a color</p>
+      <p class="where">Often found in: <b>packet sazón</b>, kids' snacks, cereal, sports drinks, candy, frosting</p>
+      <div class="swap-box"><b>Swap:</b> Sazón colored with <b>achiote / annatto</b> instead of Red 40 and Yellow 5. Check the label, or make your own below.</div>
+    </div>
+
+    <div class="sazon">
+      <h3>🌶️ Homemade Sazón (dye-free)</h3>
+      <ul>
+        <li>1 tbsp ground achiote (annatto)</li>
+        <li>1 tbsp ground coriander</li>
+        <li>1 tbsp ground cumin</li>
+        <li>1 tbsp garlic powder</li>
+        <li>2 tsp dried oregano</li>
+        <li>1–2 tsp salt</li>
+      </ul>
+      <p class="note" style="margin-top:8px">Mix and keep it in a jar. About 1½ tsp equals one packet.</p>
+    </div>
+
+    <p class="note">Rule of thumb: if the ingredient list is long and full of words you can't say, there's probably a simpler option on the same shelf.</p>
+  </div>
+</div>
+
+<script>
+  // ---------- Recipe data (all links checked) ----------
+  var RECIPES = [
+    {type:'dinner', protein:'chicken', emoji:'🍲', name:'Pollo Guisado', desc:'Latin chicken stew with olives, sofrito and sazón. A one-pot favorite.', src:'Skinnytaste', url:'https://www.skinnytaste.com/pollo-guisado/'},
+    {type:'dinner', protein:'beef', emoji:'🥘', name:'Carne Molida', desc:'Puerto Rican picadillo with potatoes, sofrito and alcaparrado. Great for meal prep.', src:'Skinnytaste', url:'https://www.skinnytaste.com/carne-molida/'},
+    {type:'dinner', protein:'chicken', emoji:'🔥', name:'Pollo Sabroso', desc:'Broiled or grilled chicken thighs packed with garlic, citrus and adobo flavor.', src:'Skinnytaste', url:'https://www.skinnytaste.com/broiled-or-grilled-pollo-sabroso/'},
+    {type:'dinner', protein:'chicken', emoji:'🍚', name:'Arroz con Pollo, Lightened Up', desc:'The classic one-pot chicken and rice, with lighter portions and lots of flavor.', src:'Skinnytaste', url:'https://www.skinnytaste.com/arroz-con-pollo-lightened-up/'},
+    {type:'dinner', protein:'chicken', emoji:'⏲️', name:'Chicken a la Criolla', desc:'Set-it-and-forget-it chicken thighs with peppers, olives and tomato. Crock Pot or Instant Pot.', src:'Skinnytaste', url:'https://www.skinnytaste.com/crock-pot-chicken-la-criolla/'},
+    {type:'dinner', protein:'beef', emoji:'🫑', name:'Picadillo', desc:'Quick ground beef with tomatoes, peppers and olives. Leftovers make great stuffed peppers.', src:'Skinnytaste', url:'https://www.skinnytaste.com/picadillo/'},
+    {type:'dinner', protein:'chicken', emoji:'🥦', name:'Cauliflower “Arroz” con Pollo', desc:'A low-carb skillet version for nights when you want a bigger plate of veggies.', src:'Skinnytaste', url:'https://www.skinnytaste.com/skillet-cauliflower-arroz-con-pollo/'},
+    {type:'dinner', protein:'beef', emoji:'🥕', name:'Puerto Rican Carne Guisada', desc:'Beef stew simmered in a sofrito gravy with potatoes and carrots. A great use for stew cuts.', src:'Kitchen Gidget', url:'https://www.kitchengidget.com/2019/06/04/puerto-rican-carne-guisada/'},
+    {type:'dessert', protein:'', emoji:'🍫', name:'Healthy Brownies', desc:'Rich, fudgy brownies sweetened with banana. Nobody will guess the ingredients.', src:'Chocolate Covered Katie', url:'https://chocolatecoveredkatie.com/healthy-brownies-best-recipe/'},
+    {type:'dessert', protein:'', emoji:'🍌', name:'Banana “Ice Cream”', desc:'One-ingredient soft serve from frozen bananas, with lots of flavor ideas. Kids love it.', src:'Chocolate Covered Katie', url:'https://chocolatecoveredkatie.com/banana-ice-cream-healthy/'},
+    {type:'dessert', protein:'', emoji:'🍨', name:'Chocolate Banana Ice Cream', desc:'Three ingredients and no added sugar. Ready in 5 minutes.', src:'Chocolate Covered Katie', url:'https://chocolatecoveredkatie.com/chocolate-banana-ice-cream-recipe/'},
+    {type:'dessert', protein:'', emoji:'🥄', name:'Cookie Dough Froyo', desc:'Greek yogurt, almond butter and cacao nibs. A high-protein sweet treat.', src:'FitOn', url:'https://fitonapp.com/nutrition/healthy-homemade-chocolate-chip-cookie-dough-froyo/'},
+    {type:'dessert', protein:'', emoji:'💪', name:'High-Protein Dessert Ideas', desc:'Seven easy desserts with 20+ grams of protein each.', src:'FitOn', url:'https://fitonapp.com/nutrition/high-protein-desserts/'}
+  ];
+
+  // ---------- Recipe hub ----------
+  var grid = document.getElementById('recipeGrid');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function renderRecipes(filter){
+    grid.innerHTML = RECIPES.filter(function(r){return filter==='all' || r.type===filter;}).map(function(r){
+      var pill = r.type==='dessert'
+        ? '<span class="pill pill-dessert">Dessert</span>'
+        : '<span class="pill pill-'+r.protein+'">'+r.protein+'</span>';
+      return '<a class="card recipe" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+
+        '<div class="top"><h3>'+r.emoji+' '+esc(r.name)+'</h3>'+pill+'</div>'+
+        '<p>'+esc(r.desc)+'</p>'+
+        '<span class="src">'+esc(r.src)+'</span></a>';
+    }).join('');
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      renderRecipes(btn.getAttribute('data-filter'));
+    });
+  });
+  renderRecipes('all');
+
+  // ---------- Dinner spinner ----------
+  var proteinChoice = 'all';
+  var lastPick = null;
+  var display = document.getElementById('spinDisplay');
+  var spinBtn = document.getElementById('spinBtn');
+  var cookBtn = document.getElementById('cookBtn');
+  document.querySelectorAll('[data-protein]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-protein]').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      proteinChoice = btn.getAttribute('data-protein');
+    });
+  });
+  function showDinner(r){
+    document.getElementById('spinEmoji').textContent = r.emoji;
+    document.getElementById('spinName').textContent = r.name;
+    document.getElementById('spinMeta').textContent = r.src;
+  }
+  spinBtn.addEventListener('click', function(){
+    var pool = RECIPES.filter(function(r){return r.type==='dinner' && (proteinChoice==='all' || r.protein===proteinChoice);});
+    if(pool.length > 1 && lastPick){ pool = pool.filter(function(r){return r !== lastPick;}); }
+    spinBtn.disabled = true;
+    cookBtn.setAttribute('aria-disabled','true');
+    display.classList.add('rolling');
+    var ticks = 0, total = 14;
+    (function roll(){
+      showDinner(pool[Math.floor(Math.random()*pool.length)]);
+      ticks++;
+      if(ticks < total){ setTimeout(roll, 50 + ticks*12); }
+      else {
+        var pick = pool[Math.floor(Math.random()*pool.length)];
+        lastPick = pick;
+        showDinner(pick);
+        display.classList.remove('rolling');
+        cookBtn.href = pick.url;
+        cookBtn.setAttribute('aria-disabled','false');
+        spinBtn.disabled = false;
+        spinBtn.textContent = '🎲 Spin again';
+      }
+    })();
+  });
+
+  // ---------- Red flags sheet ----------
+  var modal = document.getElementById('flagsModal');
+  function openFlags(){ modal.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeFlags(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-open-flags]').forEach(function(b){ b.addEventListener('click', openFlags); });
+  document.getElementById('closeFlags').addEventListener('click', closeFlags);
+  modal.addEventListener('click', function(e){ if(e.target===modal) closeFlags(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeFlags(); });
+
+  // ---------- Home screen icon + manifest (generated in-page) ----------
+  (function(){
+    try{
+      var ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD0C8"/><stop offset="1" stop-color="#1F6F78"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#bg)"/><path d="M14 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".9"/><path d="M85 74l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff" opacity=".85"/><path d="M38 22c-3 4 3 6 0 10M50 18c-3 4 3 6 0 10M62 22c-3 4 3 6 0 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/><rect x="20" y="40" width="60" height="8" rx="4" fill="#5A5F66"/><rect x="44" y="34" width="12" height="7" rx="3.5" fill="#F5C518"/><path d="M23 47h54v14c0 13-10 21-27 21S23 74 23 61z" fill="#B9C0C8"/><rect x="13" y="52" width="12" height="6" rx="3" fill="#5A5F66"/><rect x="75" y="52" width="12" height="6" rx="3" fill="#5A5F66"/><path d="M30 52c0 0 0 10 0 10" stroke="#fff" stroke-width="2.5" opacity=".35" stroke-linecap="round"/><ellipse cx="41.45" cy="61" rx="3.23" ry="4.085" fill="#2B1D14"/><ellipse cx="58.55" cy="61" rx="3.23" ry="4.085" fill="#2B1D14"/><circle cx="42.685" cy="59.48" r="1.2349999999999999" fill="#fff"/><circle cx="59.785" cy="59.48" r="1.2349999999999999" fill="#fff"/><ellipse cx="33.85" cy="67.65" rx="4.369999999999999" ry="2.8499999999999996" fill="#FF7A8A" opacity=".55"/><ellipse cx="66.15" cy="67.65" rx="4.369999999999999" ry="2.8499999999999996" fill="#FF7A8A" opacity=".55"/><path d="M45.725 67.65q4.2749999999999995 4.2749999999999995 8.549999999999999 0" stroke="#2B1D14" stroke-width="2.1849999999999996" fill="none" stroke-linecap="round"/></svg>';
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement('canvas'); c.width = c.height = 512;
+        c.getContext('2d').drawImage(img,0,0,512,512);
+        var png = c.toDataURL('image/png');
+        document.getElementById('touchIcon').href = png;
+        var manifest = {
+          name:'Sabor & Salud', short_name:'Sabor & Salud',
+          start_url: location.href.split('#')[0], display:'standalone',
+          background_color:'#FFFDF7', theme_color:'#1F6F78',
+          icons:[{src:png, sizes:'512x512', type:'image/png', purpose:'any'}]
+        };
+        var blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+        document.getElementById('manifestLink').href = URL.createObjectURL(blob);
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICON_SVG);
+    }catch(e){}
+  })();
+</script>
 </body>
 </html>
